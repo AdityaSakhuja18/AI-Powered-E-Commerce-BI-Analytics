@@ -1,0 +1,117 @@
+/* ---------- Page ---------- */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    background: #0F172A;
+    color: #FFFFFF;
+}
+[data-testid="stToolbar"], #MainMenu, footer { display: none; }
+header[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 1.5rem; max-width: 100%; }
+
+/* ---------- Sidebar with the 4 KPI cards ---------- */
+[data-testid="stSidebar"] {
+    background: #1E293B;
+    border-right: 1px solid #334155;
+}
+[data-testid="stSidebarHeader"] { height: 0; min-height: 0; padding: 0; }
+[data-testid="stSidebarUserContent"] { padding-top: 1.5rem; }
+[data-testid="stMetric"] {
+    background: #0F172A;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+}
+[data-testid="stMetricLabel"] p { color: #FFFFFF !important; font-weight: 700; }
+[data-testid="stMetricValue"] { color: #38BDF8; }
+
+/* ---------- Title box ---------- */
+.title-box {
+    background: #1E293B;
+    border: 1px solid #64748B;
+    border-radius: 10px;
+    text-align: center;
+    padding: 18px 12px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+/* ---------- Same white, same weight, same size for all three texts ---------- */
+.desc,
+.sug-title,
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    text-align: center !important;
+}
+.desc {
+    margin: 0 0 14px 0;
+    white-space: nowrap;
+}
+.sug-title {
+    margin: 18px 0 10px 0;
+}
+
+/* ---------- Question box ---------- */
+[data-testid="stChatInput"] { background: transparent !important; }
+[data-testid="stChatInput"] > div { background: transparent !important; border: none !important; }
+[data-testid="stChatInput"] div[data-baseweb="textarea"] {
+    background: #1E293B !important;
+    border: 1px solid #334155 !important;
+    border-radius: 24px !important;
+}
+[data-testid="stChatInput"] div[data-baseweb="textarea"]:focus-within {
+    border: 1px solid #38BDF8 !important;
+}
+[data-testid="stChatInput"] textarea {
+    background: #1E293B !important;
+    padding-left: 56px !important;
+    padding-right: 56px !important;
+}
+
+/* ---------- Buttons (question buttons and Clear chat), white text ---------- */
+div.stButton > button {
+    background: #1E293B;
+    color: #FFFFFF;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    min-height: 60px;
+}
+div.stButton > button p {
+    color: #38BDF8 !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+div.stButton > button:hover {
+    border-color: #38BDF8;
+    background: #243349;
+}
+[data-testid="stSidebar"] div.stButton > button { min-height: 44px; }
+
+/* ---------- Answers ---------- */
+[data-testid="stChatMessage"] { background: transparent; }
+[data-testid="stChatMessage"] p { color: #FFFFFF !important; }
+
+/* ---------- Answer text: lists, headings, bold all white ---------- */
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] li::marker,
+[data-testid="stChatMessage"] h1,
+[data-testid="stChatMessage"] h2,
+[data-testid="stChatMessage"] h3,
+[data-testid="stChatMessage"] h4,
+[data-testid="stChatMessage"] strong,
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] div {
+    color: #FFFFFF !important;
+}
+[data-testid="stChatMessage"] h1,
+[data-testid="stChatMessage"] h2,
+[data-testid="stChatMessage"] h3,
+[data-testid="stChatMessage"] h4 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
