@@ -265,16 +265,22 @@ Ask a business question in plain English. **Gemini never writes SQL.** It only c
 
 ### 🧪 Accuracy test
 
-I compared the app's answers with my own SQL results.
+I compared the app's answers with my own SQL results on 10 questions.
 
-| Question | SQL result | Match |
-|---|---|---|
-| Delivered orders | 96,478 | ✅ |
-| Customer segment with most revenue | Recent Big Spenders (39.05%) | ✅ |
-| Late delivery rate | 8.11% (7,826 of 96,470) | ✅ |
-| State with highest revenue | SP (R$5,067,633.16) | ✅ |
+| # | Question | SQL result | Match |
+|---|---|---|---|
+| 1 | Delivered orders | 96,478 | ✅ |
+| 2 | Total revenue | about R$13.22M | ✅ |
+| 3 | Average order value | R$137.04 | ✅ |
+| 4 | Share of repeat customers | 3.00% | ✅ |
+| 5 | Segment with most revenue | Recent Big Spenders (39.05%) | ✅ |
+| 6 | Review score, 8+ days late | 1.70 | ✅ |
+| 7 | Review score, on time | 4.29 | ✅ |
+| 8 | State with highest revenue | SP | ✅ |
+| 9 | Share of 1-star reviews | 11.51% | ✅ |
+| 10 | Review score distribution | 5★ 57.78%, 1★ 11.51% | ✅ |
 
-**Result: [X] of 10 questions matched my SQL results.** [One line on any miss.]
+**Result: 10 of 10 questions matched my SQL results.**
 
 ### Limits
 
