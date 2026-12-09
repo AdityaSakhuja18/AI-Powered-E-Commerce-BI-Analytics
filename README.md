@@ -1,352 +1,315 @@
-# AI-Powered E-Commerce Business Intelligence & Analytics
+<div align="center">
 
-An end-to-end E-Commerce Business Intelligence project built using Python, SQL, MySQL, Power BI, Streamlit and Google's Gemini AI.
+# 📊 AI-Powered E-Commerce Business Intelligence & Analytics
 
-This project transforms Brazilian e-commerce data into meaningful business insights through data engineering, SQL analytics, interactive dashboards and an AI-powered conversational Business Analyst.
+**From raw CSVs to dashboards and an AI analyst that answers business questions in plain English.**
 
----
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-Function%20Calling-4285F4?logo=google&logoColor=white)
 
-## Project Overview
+[Key Numbers](#-key-numbers) · [Findings](#-key-business-insights) · [Dashboard](#-power-bi-dashboard) · [AI Analyst](#-ai-business-analyst) · [Run it](#-installation-and-setup)
 
-The project uses the **Olist Brazilian E-Commerce Public Dataset** to analyze business performance, customer purchasing behavior, product categories, seller performance, delivery efficiency and customer satisfaction.
-
-It combines traditional Business Intelligence with Generative AI, allowing users to explore business data through interactive Power BI dashboards and ask business-related questions using natural language through a Streamlit application powered by Google's Gemini API.
-
-## Key Features
-
-- **ETL Pipeline:** Extracts raw CSV datasets, transforms and validates data using Python and pandas, and loads processed datasets into MySQL.
-- **SQL Business Analysis:** 15 analytical queries covering business KPIs, sales trends, customer retention, RFM segmentation, seller performance, delivery analysis and customer reviews.
-- **Power BI Dashboard:** Interactive dashboards for business performance, customer analytics, and delivery and review analysis.
-- **AI-Powered Business Analyst:** Uses Google's Gemini API and database function calling to answer natural-language business questions using MySQL data.
-- **Streamlit Application:** Provides a conversational interface with suggested questions and business KPI metrics.
-- **Data Validation:** Performs row-count checks, missing-value analysis, duplicate-key checks and data quality investigations.
+</div>
 
 ---
 
-## Technology Stack
+## 📌 Project Overview
 
-| Technology | Purpose |
+This project analyses the **Olist Brazilian E-Commerce Public Dataset** (about 100K orders) to answer three business questions:
+
+1. **Where does revenue come from?**
+2. **Which customers are worth keeping?**
+3. **How does delivery performance affect customer satisfaction?**
+
+It covers the full analytics workflow: a Python ETL pipeline, MySQL, 15 SQL analyses, a 3-page Power BI dashboard, and a Streamlit app where Gemini answers questions using pre-written, read-only SQL functions.
+
+---
+
+## 🔢 Key Numbers
+
+Delivered orders only. Revenue is product revenue and excludes freight. Currency: Brazilian real (R$).
+
+| Metric | Value |
 |---|---|
-| Python | Data processing and application development |
-| Pandas | Data cleaning and transformation |
-| SQL | Business analysis and data validation |
-| MySQL | Relational database |
-| SQLAlchemy | Database connectivity |
-| PyMySQL | MySQL database driver |
-| Power BI | Interactive dashboards and visualization |
-| Streamlit | Interactive web application |
-| Google Gemini API | AI-powered business analysis |
-| Git & GitHub | Version control and project management |
+| Revenue | **R$13.22M** |
+| Delivered orders | **96,478** |
+| Unique customers | **93,358** |
+| Average order value | **R$137.04** |
+| Repeat purchase rate | **3.00%** (2,801 customers) |
+| Cancellation rate | 0.63% of all orders |
+| Late deliveries | 8.11% of delivered orders (8.9 days late on average) |
 
 ---
 
-## Project Architecture
+## 💡 Key Business Insights
 
-The project follows an end-to-end workflow:
+<details open>
+<summary><b>1. Growth comes from new buyers, not repeat buyers</b></summary>
 
-```text
-Raw Olist CSV Datasets
-          |
-          v
-   Python ETL Pipeline
-          |
-          v
- Data Cleaning & Transformation
-          |
-          v
-    Data Validation
-          |
-          v
-      MySQL Database
-          |
-          +----------------------+
-          |                      |
-          v                      v
-    SQL Analysis             Database Tools
-          |                      |
-          v                      v
-   Power BI Dashboard      Gemini AI Function Calling
-                                 |
-                                 v
-                         Streamlit Application
-                                 |
-                                 v
-                      Natural Language Insights
+- Only **3.00%** of customers placed more than one delivered order (about 1.03 orders per customer).
+- The business depends on acquiring new customers.
+</details>
+
+<details open>
+<summary><b>2. Two big-spender segments carry the revenue</b></summary>
+
+- Recent Big Spenders (22,289 customers) generate **39.05%** of revenue.
+- Lapsed Big Spenders (22,046 customers) generate **38.97%**.
+- Together they are about 47% of customers and about 78% of revenue.
+</details>
+
+<details open>
+<summary><b>3. Late delivery destroys review scores</b></summary>
+
+| Delivery | Avg review score |
+|---|---|
+| On time or early | **4.29** |
+| 1-3 days late | 3.29 |
+| 4-7 days late | 2.10 |
+| 8+ days late | **1.70** |
+
+</details>
+
+<details>
+<summary><b>4. Reviews are polarised</b></summary>
+
+- About 77% of reviews are 4 or 5 stars (5 stars: 57.78%).
+- 11.51% of reviews are 1 star.
+</details>
+
+### ✅ Recommendations
+
+| # | Action | Why |
+|---|---|---|
+| 1 | **Fix late deliveries first.** Set more realistic delivery estimates, flag slow sellers, and warn customers early when an order will be late. | Scores fall from 4.29 to 1.70 as delays grow. |
+| 2 | **Run a second-purchase campaign** for the 22,289 Recent Big Spenders after an on-time delivery. | They bring 39% of revenue, but only 3% of customers reorder. |
+
+---
+
+## 🏗️ Project Architecture
+
+```mermaid
+flowchart TD
+    A[Raw Olist CSV files] --> B[Python ETL: pandas + SQLAlchemy]
+    B --> C[Cleaning and validation]
+    C --> D[(MySQL database)]
+    D --> E[SQL analysis: 15 queries]
+    D --> F[20 read-only Python functions]
+    E --> G[Power BI dashboard: 3 pages]
+    F --> H[Gemini function calling]
+    H --> I[Streamlit AI Business Analyst]
 ```
 
 ---
 
-## Project Structure
+## 🧰 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python, pandas | ETL, cleaning and transformation |
+| SQLAlchemy, PyMySQL | Database connection |
+| MySQL | Central database |
+| SQL | Business analysis and data validation |
+| Power BI | Interactive dashboard |
+| Google Gemini API | Chooses which SQL function to run and explains the result |
+| Streamlit | Chat interface |
+| Git and GitHub | Version control |
+
+---
+
+## 📁 Project Structure
+
+<details>
+<summary><b>Click to expand</b></summary>
 
 ```text
 E-Commerce Business Intelligence & Analytics/
 │
 ├── ai_business_analyst/
-│   ├── database_tools.py
-│   └── function_calling.py
+│   ├── database_tools.py        # 20 read-only SQL functions
+│   └── function_calling.py      # Gemini function calling
 │
 ├── ai_business_analyst_app/
-│   ├── assets/
-│   │   └── style.css
-│   ├── app.py
-│   └── styles.py
+│   ├── assets/style.css         # Dark theme
+│   ├── app.py                   # Streamlit logic
+│   └── styles.py                # Loads the CSS, small UI helpers
 │
-├── data/
-│   ├── raw/                 # Local source datasets
-│   └── processed/           # Locally processed datasets
-│
+├── data/                        # Not on GitHub (raw and processed)
 ├── power bi/
 │   └── ecommerce_bi_dashboard.pbix
-│
 ├── screenshots/
-│   ├── _app_home.png.png
-│   ├── _app_answer.png.png
-│   ├── _dashboard_overview.png.png
-│   ├── _dashboard_customers.png.png
-│   └── _dashboard_delivery_reviews.png.png
-│
 ├── scripts/
 │   └── etl_pipeline.py
-│
 ├── sql/
 │   ├── 01_data_validation.sql
 │   └── 02_business_analysis.sql
-│
 ├── src/
 │   ├── database.py
 │   └── transformations.py
-│
-├── .env
+├── .env                         # Not on GitHub
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-*Note: The raw and processed dataset files are excluded from the GitHub repository.*
+</details>
 
 ---
 
-## Dataset
+## 🗂️ Dataset
 
-**Olist Brazilian E-Commerce Public Dataset**
+**Olist Brazilian E-Commerce Public Dataset** (Kaggle), nine tables: customers, orders, order items, payments, reviews, products, sellers, geolocation and product category translation.
 
-The project uses nine datasets:
-
-1. Customers
-2. Orders
-3. Order Items
-4. Order Payments
-5. Order Reviews
-6. Products
-7. Sellers
-8. Geolocation
-9. Product Category Translation
-
-The datasets contain information about orders, customers, products, sellers, payments, delivery and customer reviews.
+> The dataset is not included in this repository. Download it from Kaggle and place the CSV files in `data/raw/`.
 
 ---
 
-## ETL Pipeline
+## ⚙️ ETL Pipeline
 
-The ETL pipeline is implemented using Python and pandas.
-
-It follows three main stages:
-
-**1. Extract**
-- Reads the nine source CSV datasets.
-- Loads the data into pandas DataFrames.
-
-**2. Transform**
-- Cleans and standardizes ZIP code prefixes.
-- Removes duplicate geolocation records.
-- Validates geographical coordinates.
-- Converts date columns into datetime formats.
-- Handles selected missing and invalid values.
-- Applies dataset-specific transformations.
-
-**3. Load**
-- Saves processed datasets locally.
-- Loads transformed datasets into MySQL using SQLAlchemy.
+| Stage | What happens |
+|---|---|
+| **Extract** | Reads the nine CSV files into pandas DataFrames. |
+| **Transform** | Standardises ZIP code prefixes, removes duplicate geolocation rows, validates coordinates, converts dates, handles selected missing and invalid values. |
+| **Load** | Saves processed files locally and loads them into MySQL with SQLAlchemy. |
 
 Main file: `scripts/etl_pipeline.py`
 
 ---
 
-## SQL Business Analysis
+## 🧮 SQL Business Analysis
 
-The project includes 15 SQL analytical questions organized around business performance and operational insights.
+<details>
+<summary><b>The 15 analytical questions</b></summary>
 
-| No. | Business Analysis |
+| No. | Business analysis |
 |---|---|
-| Q1 | Overall Business Performance |
-| Q2 | Monthly Sales Performance |
-| Q3 | Top 10 Product Categories by Revenue |
-| Q4 | Monthly Customer Cohort Retention |
-| Q5 | Overall Repeat Purchase Rate |
-| Q6 | Order Status and Cancellation Analysis |
-| Q7 | Payment Method Analysis |
-| Q8 | RFM Customer Segmentation |
-| Q9 | Revenue by Customer Segment |
-| Q10 | Seller Performance and Revenue Contribution |
-| Q11 | Late Delivery Analysis |
-| Q12 | Impact of Delivery Delays on Review Scores |
-| Q13 | Customer Review Score Analysis |
-| Q14 | Revenue Contribution by State |
-| Q15 | Month-over-Month Revenue Growth |
+| Q1 | Overall business performance |
+| Q2 | Monthly sales performance |
+| Q3 | Top 10 product categories by revenue |
+| Q4 | Monthly customer cohort retention |
+| Q5 | Overall repeat purchase rate |
+| Q6 | Order status and cancellation analysis |
+| Q7 | Payment method analysis |
+| Q8 | RFM customer segmentation |
+| Q9 | Revenue by customer segment |
+| Q10 | Seller performance and revenue contribution |
+| Q11 | Late delivery analysis |
+| Q12 | Impact of delivery delays on review scores |
+| Q13 | Customer review score analysis |
+| Q14 | Revenue contribution by state |
+| Q15 | Month-over-month revenue growth |
 
-**SQL concepts used:**
-- Joins and aggregations
-- GROUP BY and HAVING
-- CASE statements
-- Common Table Expressions (CTEs)
-- Subqueries
-- Window functions
-- RANK, NTILE, LAG and FIRST_VALUE
-- Date functions
-- Customer cohort analysis
-- RFM segmentation
+</details>
 
-Main SQL files:
+**SQL concepts used:** joins, GROUP BY / HAVING, CASE, CTEs, subqueries, window functions (RANK, NTILE, LAG, FIRST_VALUE), date functions, cohort analysis, RFM segmentation.
 
-- `sql/01_data_validation.sql`
-- `sql/02_business_analysis.sql`
+Files: `sql/01_data_validation.sql` and `sql/02_business_analysis.sql`
 
 ---
 
-## Key Business Insights
+## 📈 Power BI Dashboard
 
-The analysis generated the following findings:
+Three pages with the same header, tabs and colour theme. The `.pbix` file is in `power bi/`.
 
-**1. Overall Business Performance**
-- 96,478 delivered orders.
-- Approximately R$13.22 million in product revenue.
-- 93,358 unique customers.
-- Average order value of approximately R$137.04.
-
-**2. Customer Retention**
-- Only 3.00% of customers made more than one delivered purchase.
-- The business relies heavily on acquiring new customers.
-
-**3. RFM Customer Segmentation**
-- Recent and lapsed big spenders represent approximately 47% of customers.
-- These customer segments contribute approximately 78% of revenue.
-- Converting recent big spenders into repeat buyers represents an important retention opportunity.
-
-**4. Delivery Performance**
-- Customer review scores decrease as delivery delays increase.
-- On-time or early deliveries average 4.29 stars.
-- Orders delayed by 8 or more days average 1.70 stars.
-
-**5. Customer Satisfaction**
-- Approximately 77% of reviews received 4–5 stars.
-- Approximately 11.5% of reviews received 1 star.
-
-*Revenue is generally calculated using delivered orders and order item prices, excluding freight. Payment analysis uses payment values where specified. Currency: Brazilian Real (R$).*
+| 1. Overview | 2. Customers | 3. Delivery & Reviews |
+|:---:|:---:|:---:|
+| ![Overview](screenshots/_dashboard_overview.png.png) | ![Customers](screenshots/_dashboard_customers.png.png) | ![Delivery and Reviews](screenshots/_dashboard_delivery_reviews.png.png) |
+| Revenue, orders, trends | Repeat rate and RFM segments | Delivery delay vs review score |
 
 ---
 
-## Power BI Dashboard
+## 🤖 AI Business Analyst
 
-The Power BI dashboard provides interactive visual analysis across three main areas:
+Ask a business question in plain English. **Gemini never writes SQL.** It only chooses one of 20 pre-written, read-only SQL functions, and the answer is built from the numbers that function returns from MySQL.
 
-- **Business Performance Overview:** Overall business KPIs and sales performance.
-- **Customer Analytics:** Customer purchasing behavior and customer segmentation.
-- **Delivery & Reviews:** Delivery performance and customer satisfaction analysis.
+| Home | Answers |
+|:---:|:---:|
+| ![App home](screenshots/_app_home.png.png) | ![App answer](screenshots/_app_answer.png.png) |
 
-Dashboard file: `power bi/ecommerce_bi_dashboard.pbix`
+### How it works
 
----
+1. You type a question (or click a suggested one) in the Streamlit app.
+2. Gemini reads the question and picks the matching database function.
+3. The function runs a fixed, read-only SQL query on MySQL.
+4. Gemini explains the returned numbers in plain English.
 
-## AI-Powered Business Analyst
+<details>
+<summary><b>The 20 database functions</b></summary>
 
-The project includes an AI-powered Business Analyst built using Google's Gemini API, Python and database function calling.
+| Area | Functions |
+|---|---|
+| Business overview | total orders, total revenue, average order value, order status summary, cancellation rate |
+| Revenue and trends | monthly revenue, monthly revenue growth, top categories, revenue by state, top sellers |
+| Customers | top customers, repeat purchase rate, revenue by customer segment |
+| Delivery and payments | average delivery time, late delivery rate, average freight cost, payment method summary |
+| Reviews | review summary, review score by delivery delay, category review scores |
 
-The application allows users to ask business questions in natural language and receive answers based on information retrieved from the MySQL database.
+</details>
 
-**Example business questions:**
-- What is the total business revenue?
-- Which product categories generate the highest revenue?
-- Which states contribute the most to sales?
-- What percentage of customers are repeat buyers?
-- Which customer segments generate the most revenue?
-- Does delivery delay affect customer satisfaction?
-- Which sellers contribute the most revenue?
+<details>
+<summary><b>Try these questions</b></summary>
 
-**How it works:**
+- How many delivered orders are there?
+- What share of customers bought more than once?
+- Which customer segment brings the most revenue?
+- What is the average review score for orders that arrive 8 or more days late?
+- Which state generates the highest revenue?
+- What are the top 5 product categories by revenue?
+- What is the late delivery rate?
+- Which payment method is used the most?
 
-1. The user enters a business question through the Streamlit interface.
-2. Gemini processes the question and uses the available database functions when required.
-3. The predefined Python database tools retrieve relevant information from MySQL.
-4. Gemini generates a natural-language response based on the retrieved results.
-5. The answer is displayed in the Streamlit application.
+</details>
 
----
+### 🧪 Accuracy test
 
-## Application Screenshots
+I compared the app's answers with my own SQL results.
 
-### 1. Streamlit – AI Business Analyst
+| Question | SQL result | Match |
+|---|---|---|
+| Delivered orders | 96,478 | ✅ |
+| Customer segment with most revenue | Recent Big Spenders (39.05%) | ✅ |
+| Late delivery rate | 8.11% (7,826 of 96,470) | ✅ |
+| State with highest revenue | SP (R$5,067,633.16) | ✅ |
 
-The Streamlit application provides an interactive conversational interface where users can ask business questions and receive AI-generated answers based on MySQL data.
+**Result: [X] of 10 questions matched my SQL results.** [One line on any miss.]
 
-**Application Home Page**
+### Limits
 
-![Streamlit Application Home](screenshots/_app_home.png.png)
-
-**AI-Generated Business Analysis**
-
-![AI Business Analyst Answer](screenshots/_app_answer.png.png)
-
-### 2. Power BI – Interactive Business Intelligence Dashboard
-
-The Power BI dashboard provides visual insights into e-commerce performance, customer behavior, delivery performance and customer satisfaction.
-
-**Business Performance Overview**
-
-![Power BI Dashboard Overview](screenshots/_dashboard_overview.png.png)
-
-**Customer Analytics Dashboard**
-
-![Power BI Customer Dashboard](screenshots/_dashboard_customers.png.png)
-
-**Delivery and Customer Reviews Dashboard**
-
-![Power BI Delivery and Reviews Dashboard](screenshots/_dashboard_delivery_reviews.png.png)
+- No memory between questions, so each question must be complete.
+- The free Gemini API has usage limits, so answers can pause when the quota is used up.
+- It can answer only what the 20 functions cover.
 
 ---
 
-## Installation and Setup
+## 🚀 Installation and Setup
 
-Follow these steps to run the project locally.
+<details>
+<summary><b>Step-by-step instructions</b></summary>
 
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/AdityaSakhuja18/AI-Powered-E-Commerce-BI-Analytics.git
-
 cd AI-Powered-E-Commerce-BI-Analytics
 ```
 
-### 2. Create a Virtual Environment
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv venv
-```
-
-Activate the virtual environment on Windows:
-
-```bash
 venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
+**3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
-
-Create a `.env` file in the project root and add your own credentials:
+**4. Create a `.env` file in the project root**
 
 ```env
 DB_HOST=localhost
@@ -360,89 +323,72 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Never upload your `.env` file or expose API keys and database credentials.
 
-### 5. Configure MySQL
-
-Create the database:
+**5. Create the database and add the data**
 
 ```sql
 CREATE DATABASE ecommerce_bi;
 ```
 
-Obtain the Olist source datasets separately and place the nine CSV files inside:
+Download the Olist CSV files and place them in `data/raw/`.
 
-```text
-data/raw/
-```
-
-Use the filenames expected by the ETL pipeline.
-
-### 6. Run the ETL Pipeline
-
-From the project root, execute:
+**6. Run the ETL pipeline**
 
 ```bash
 python scripts/etl_pipeline.py
 ```
 
-The pipeline extracts, transforms, validates and loads the datasets into MySQL.
+**7. Run the SQL analysis**
 
-### 7. Execute SQL Analysis
+Run `sql/01_data_validation.sql` and `sql/02_business_analysis.sql` in MySQL.
 
-Run the following scripts in your MySQL environment:
+**8. Test the database functions**
 
-```text
-sql/01_data_validation.sql
-sql/02_business_analysis.sql
+```bash
+python -m ai_business_analyst.database_tools
 ```
 
-### 8. Launch the Streamlit Application
+**9. Start the Streamlit app**
 
 ```bash
 streamlit run ai_business_analyst_app/app.py
 ```
 
-Open the local URL provided by Streamlit to interact with the AI Business Analyst.
+**10. Open the dashboard**
 
-### 9. Open the Power BI Dashboard
+Open `power bi/ecommerce_bi_dashboard.pbix` in Power BI Desktop and point it at your local MySQL database if prompted.
 
-Open the following file in Power BI Desktop:
-
-```text
-power bi/ecommerce_bi_dashboard.pbix
-```
-
-Configure the MySQL connection for your local database if prompted.
+</details>
 
 ---
 
-## Important Notes
+## 📝 Data Notes
 
-- The Olist dataset is not included in this repository. It must be obtained separately.
-- A local MySQL database is required to run the complete application.
-- A valid Gemini API key is required for AI-powered functionality.
-- The Power BI dashboard is included as a `.pbix` file.
-- Dataset folders and environment credentials are excluded from GitHub.
-
----
-
-## Future Improvements
-
-- Expand conversational business analytics.
-- Add more advanced business KPIs.
-- Improve query performance and database optimization.
-- Extend customer behavior and retention analysis.
-- Introduce additional AI-powered analytical capabilities.
+- Revenue uses delivered orders and item prices, and excludes freight.
+- Customers are counted by `customer_unique_id`, because `customer_id` changes with every order.
+- "Late" means delivered after the estimated date (8.11% of delivered orders). The review analysis groups delays into whole-day buckets, so the two figures differ.
+- 8 orders marked delivered have no delivery date, so they are left out of delivery-time metrics.
 
 ---
 
-## Author
+## 🔮 Future Improvements
+
+- Add memory so the assistant can answer follow-up questions.
+- Add more KPIs, such as customer lifetime value.
+- Improve query speed with indexes.
+- Deploy the Streamlit app online.
+
+---
+
+## 👤 Author
 
 **Aditya Sakhuja**
 
-GitHub: [AdityaSakhuja18](https://github.com/AdityaSakhuja18)
-
-**Project:** AI-Powered E-Commerce Business Intelligence & Analytics
+[![GitHub](https://img.shields.io/badge/GitHub-AdityaSakhuja18-181717?logo=github)](https://github.com/AdityaSakhuja18)
 
 ---
 
-*Combining Data Engineering, SQL Analytics, Business Intelligence and Generative AI to transform e-commerce data into actionable business insights.*
+<div align="center">
+
+*Data engineering, SQL analytics, business intelligence and generative AI, used to turn e-commerce data into business decisions.*
+
+</div>
