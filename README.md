@@ -265,7 +265,7 @@ Ask a business question in plain English. **Gemini never writes SQL.** It only c
 
 ### 🧪 Accuracy test
 
-I compared the app's answers with my own SQL results on 10 questions.
+The AI Business Analyst was evaluated using 10 business questions. Its responses were compared against independently executed SQL queries in MySQL to validate the accuracy of the results.
 
 | # | Question | SQL result | Match |
 |---|---|---|---|
@@ -280,7 +280,9 @@ I compared the app's answers with my own SQL results on 10 questions.
 | 9 | Share of 1-star reviews | 11.51% | ✅ |
 | 10 | Review score distribution | 5★ 57.78%, 1★ 11.51% | ✅ |
 
-**Result: 10 of 10 questions matched my SQL results.**
+**Result:** 10 out of 10 answers matched the corresponding SQL results (100% match in this test).
+
+> **Note:** This validation covers the 10 selected test questions and does not guarantee accuracy for every possible question.
 
 ### Limits
 
@@ -395,6 +397,6 @@ Open `power bi/ecommerce_bi_dashboard.pbix` in Power BI Desktop and point it at 
 
 <div align="center">
 
-*Data engineering, SQL analytics, business intelligence and generative AI, used to turn e-commerce data into business decisions.*
+*Data analytics, SQL, business intelligence and generative AI, used to turn e-commerce data into actionable business decisions.*
 
 </div>
