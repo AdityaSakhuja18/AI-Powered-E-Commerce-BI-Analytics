@@ -165,8 +165,6 @@ E-Commerce Business Intelligence & Analytics/
 
 > The dataset is not included in this repository. Download it from Kaggle and place the CSV files in `data/raw/`.
 
-Data credit: Olist Brazilian E-Commerce Public Dataset by Olist, via Kaggle.
-
 ---
 
 ## ⚙️ ETL Pipeline
@@ -218,7 +216,7 @@ Three pages with the same header, tabs and colour theme. The `.pbix` file is in 
 
 | 1. Overview | 2. Customers | 3. Delivery & Reviews |
 |:---:|:---:|:---:|
-| ![Overview](screenshots/_dashboard_overview.png) | ![Customers](screenshots/_dashboard_customers.png) | ![Delivery and Reviews](screenshots/_dashboard_delivery_reviews.png) |
+| ![Overview](screenshots/_dashboard_overview.png.png) | ![Customers](screenshots/_dashboard_customers.png.png) | ![Delivery and Reviews](screenshots/_dashboard_delivery_reviews.png.png) |
 | Revenue, orders, trends | Repeat rate and RFM segments | Delivery delay vs review score |
 
 ---
@@ -229,7 +227,7 @@ Ask a business question in plain English. **Gemini never writes SQL.** It only c
 
 | Home | Answers |
 |:---:|:---:|
-| ![App home](screenshots/_app_home.png) | ![App answer](screenshots/_app_answer.png) |
+| ![App home](screenshots/_app_home.png.png) | ![App answer](screenshots/_app_answer.png.png) |
 
 ### How it works
 
